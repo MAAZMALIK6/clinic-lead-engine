@@ -1,0 +1,626 @@
+{
+  "id": "LeadEngineWf0500",
+  "name": "Lead Engine 05 · Track replies & follow-ups",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4849c16a-fccd-4083-b7d2-4577e18142eb",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "2475f12c-0957-4a8a-b557-388d679e4144",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00b612e8-fd2a-450a-9323-e7c73d295bb5",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "914e738f-9a54-4a69-8371-1550f1c16093",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "d6b79f1d-7dfe-45cb-b38c-5742b5b9784f",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "e84bda31-4736-4a20-970b-468c905c7b7a",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "b1704bfc-21a1-4c0b-8d2f-44f6af2c43f9",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "703c2da8-37ea-4513-8688-d033957062f0",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "09c13666-c98d-40a8-8e46-78f67c6c22d9",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "6409b64c-ee93-4a9a-8c15-43c9d511e528",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9dc776ab-5dc4-4566-b487-a39eb3ee91d4",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "0624a0c3-3efa-4285-94ec-6ec5ada064b3",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "38c140a5-dc32-4bd6-a892-2c9b7de0b06d",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "0f422589-aa0d-48e0-a577-b0024379ed7c",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "ba9b9cdc-637b-4545-a3b4-71fce5728987",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "a0c7580c-cae0-40c2-b791-c8dafaa15bca",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "844acb80-a57f-4da9-9a64-690fb3d86d10",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "32336276-fe24-4d7d-b9b3-8fe8464f6d56",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "049db59f-d5c3-4346-928d-cd17b4007b76",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "5f74d605-e271-453e-b24f-e53be3ba643f",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "cc81cfa1-ccff-4b0e-ae77-f709f98bec47",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "a02a46cd-71f3-426f-b8c3-c497b7c4c6aa",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "f3163308-137f-47c3-8962-c7ccc7f92bb6",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "b397d4f6-1844-4e79-a8ea-0a3b7a1f2c74",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "797ef0c8-2c08-48a1-90bc-03cb0125af0e",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "988a31d9-b521-478f-9061-5d659a78419c",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Leads whose Gmail thread still needs watching: drafted, sent or mid-sequence.\nconst ACTIVE = /^(drafted|sent|fu[1-3]_(drafted|sent))$/;\nreturn $input.all()\n  .map(i => i.json)\n  .filter(r => r.thread_id && ACTIVE.test(r.status))\n  .map(json => ({ json }));\n"
+      },
+      "id": "b81c0eae-7d87-4dfc-a6a6-3ee2482aac40",
+      "name": "Select Active",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/threads/{{ $json.thread_id }}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Message-ID",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 500
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "7197a970-b25c-44f2-a481-a24388842a96",
+      "name": "Get Thread",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        100
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// Reads each Gmail thread and works out where the lead stands from the thread itself:\n// still a draft, sent and waiting, replied, opted out, bounced, or due a follow-up.\nconst cfg = $('Config').first().json;\nconst autoSend = isTrue(cfg.AUTO_SEND);\nconst days = String(cfg.FOLLOWUP_DAYS || '3,4,7').split(',').map(Number);\nconst leads = $('Select Active').all().map(i => i.json);\nconst now = new Date();\n\nconst OPT_OUT = /^\\s*no\\b|unsubscribe|remove me|\\bstop\\b|not interested|no,? thanks|no thank you|don'?t (email|contact)|take me off/i;\nconst BOUNCE_FROM = /mailer-daemon|postmaster/i;\nconst BOUNCE_SUBJECT = /delivery status notification|undeliverable|delivery has failed|returned mail|failure notice/i;\n\nconst ANGLE_LINE = {\n  voice_receptionist: 'In short: an AI receptionist that picks up when your front desk can\\'t (after hours, lunch, busy mornings), answers the common questions and books the appointment or takes a callback request.',\n  whatsapp_bot: 'In short: a WhatsApp assistant that replies to patient messages straight away, answers price, hours and treatment questions, books consultations and hands anything tricky to your team.',\n  lead_crm: 'In short: every enquiry from your website, forms and ads gets an instant reply, gets qualified, and lands in your CRM with a follow-up, so nobody slips through.',\n};\n\nconst followUpBody = (step, lead) => {\n  const niche = lead.niche === 'med spa' ? 'clinic' : 'practice';\n  const sig = signature(cfg);\n  if (step === 1) {\n    return `${greeting(lead)}\\n\\nJust bumping my note below in case it got buried.\\n\\n${ANGLE_LINE[lead.angle] || ANGLE_LINE.voice_receptionist}\\n\\nI can send a 90-second demo so you can see it handle a real patient. Want me to?\\n\\n${sig}`;\n  }\n  if (step === 2) {\n    return `${greeting(lead)}\\n\\nI'm building my first few clinic case studies, so I'm offering one ${niche} in ${lead.city} a free 7-day pilot: I set it up on your real number/inbox, you watch how it handles patients, and you only pay if you want to keep it.\\n\\nWould a 15-minute call this week be worth it?\\n\\n${sig}`;\n  }\n  return `${greeting(lead)}\\n\\nI'll stop here so I don't clutter your inbox. If missed calls or slow replies ever become a headache, just reply to this email and I'll send the demo over.\\n\\nAll the best to you and the team.\\n\\n${sig}`;\n};\n\nconst header = (m, name) =>\n  ((m.payload && m.payload.headers) || []).find(h => h.name.toLowerCase() === name.toLowerCase())?.value || '';\nconst byDate = (a, b) => Number(a.internalDate) - Number(b.internalDate);\n\nreturn $input.all().map((item, i) => {\n  const lead = leads[i];\n  const t = item.json;\n  const row = { id: lead.id, updated_at: now.toISOString() };\n\n  if (t.error || !Array.isArray(t.messages)) {\n    // A drafted lead whose draft you deleted means you chose not to send it.\n    if (lead.status === 'drafted') Object.assign(row, { status: 'skipped', notes: 'draft deleted in Gmail' });\n    else row.notes = 'thread not found: ' + JSON.stringify(t.error || '').slice(0, 200);\n    return { json: row };\n  }\n\n  const msgs = [...t.messages].sort(byDate);\n  const has = (m, label) => (m.labelIds || []).includes(label);\n  const sent = msgs.filter(m => has(m, 'SENT'));\n  const drafts = msgs.filter(m => has(m, 'DRAFT'));\n  const inbound = msgs.filter(m => !has(m, 'SENT') && !has(m, 'DRAFT'));\n  const lastSent = sent[sent.length - 1];\n\n  row.sent_count = sent.length;\n  if (lastSent) {\n    row.last_touch = isoDate(Number(lastSent.internalDate));\n    row.last_message_id = header(lastSent, 'Message-ID');\n  }\n\n  const isBounce = (m) => BOUNCE_FROM.test(header(m, 'From')) || BOUNCE_SUBJECT.test(header(m, 'Subject'));\n  const human = inbound.filter(m => !isBounce(m));\n  if (human.length) {\n    const reply = human[human.length - 1];\n    row.status = human.some(m => OPT_OUT.test(m.snippet || '')) ? 'opt_out' : 'replied';\n    row.notes = 'Reply: ' + String(reply.snippet || '').slice(0, 250);\n    row.next_touch = '';\n    row._alert = row.status === 'replied';\n    return { json: row };\n  }\n  if (inbound.length) {\n    Object.assign(row, { status: 'bounced', next_touch: '', notes: 'email bounced, try contact page or phone' });\n    return { json: row };\n  }\n\n  if (drafts.length || !sent.length) {\n    row.status = sent.length ? `fu${sent.length}_drafted` : 'drafted';\n    return { json: row };\n  }\n\n  row.status = sent.length === 1 ? 'sent' : `fu${sent.length - 1}_sent`;\n  const wait = days[sent.length - 1];\n  if (wait === undefined) {\n    Object.assign(row, { status: 'no_reply', next_touch: '' });\n    return { json: row };\n  }\n\n  const due = addDays(Number(lastSent.internalDate), wait);\n  row.next_touch = isoDate(due);\n  if (due > now) return { json: row };\n\n  const step = sent.length;\n  const subject = 'Re: ' + header(sent[0], 'Subject').replace(/^(re:\\s*)+/i, '');\n  const raw = buildRaw({\n    to: lead.email,\n    subject,\n    body: followUpBody(step, lead),\n    inReplyTo: row.last_message_id,\n  });\n  row._action = 'followup';\n  row._step = step;\n  row._endpoint = autoSend ? `${GMAIL}/messages/send` : `${GMAIL}/drafts`;\n  row._request = autoSend ? { raw, threadId: lead.thread_id } : { message: { raw, threadId: lead.thread_id } };\n  return { json: row };\n});\n"
+      },
+      "id": "8fa90086-b6b0-43bc-bed2-bf75a2a25048",
+      "name": "Analyze Threads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Only the leads due a follow-up today.\nreturn $input.all()\n  .filter(i => i.json._action === 'followup')\n  .map(i => ({ json: { id: i.json.id, step: i.json._step, endpoint: i.json._endpoint, request: i.json._request } }));\n"
+      },
+      "id": "11999333-99fd-4da9-a279-f72434493a2c",
+      "name": "Follow-ups Only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.endpoint }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": "={{ $('Config').first().json.AUTO_SEND ? 90000 : 1500 }}"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "2e830085-6b21-44fe-9106-741f16e98dcd",
+      "name": "Gmail Follow-up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        -100
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// Records that follow-up N was drafted (or sent, with AUTO_SEND) in the lead's thread.\nconst cfg = $('Config').first().json;\nconst autoSend = isTrue(cfg.AUTO_SEND);\nconst days = String(cfg.FOLLOWUP_DAYS || '3,4,7').split(',').map(Number);\nconst queued = $('Follow-ups Only').all().map(i => i.json);\nconst analyzed = Object.fromEntries($('Analyze Threads').all().map(i => [i.json.id, i.json]));\nconst now = new Date();\n\nreturn $input.all().map((item, i) => {\n  const q = queued[i];\n  const prev = analyzed[q.id] || {};\n  const row = { id: q.id, updated_at: now.toISOString() };\n  if (item.json.error) {\n    row.notes = `follow-up ${q.step} failed: ` + JSON.stringify(item.json.error).slice(0, 300);\n    return { json: row };\n  }\n  if (autoSend) {\n    row.status = `fu${q.step}_sent`;\n    row.sent_count = Number(prev.sent_count || 0) + 1;\n    row.last_touch = isoDate(now);\n    row.next_touch = days[q.step] !== undefined ? isoDate(addDays(now, days[q.step])) : '';\n  } else {\n    row.status = `fu${q.step}_drafted`;\n    row.sent_count = prev.sent_count;\n    row.last_touch = prev.last_touch;\n    row.next_touch = '';\n  }\n  return { json: row };\n});\n"
+      },
+      "id": "6f225bc7-3083-40b5-8a4e-7d7eb9c1b86d",
+      "name": "Merge Follow-ups",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "998b428b-f9f9-4c8e-83b4-256d598c118a",
+      "name": "Update Follow-ups",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        -100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Every other lead: just write its new status back to the sheet.\nreturn $input.all()\n  .filter(i => i.json._action !== 'followup')\n  .map(i => {\n    const row = { ...i.json };\n    for (const k of Object.keys(row)) if (k.startsWith('_')) delete row[k];\n    return { json: row };\n  });\n"
+      },
+      "id": "941614f7-b74d-4aea-afc4-8502805684a3",
+      "name": "Status Only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "31c18335-67e6-4eb6-ae63-5dc4c164b111",
+      "name": "Update Statuses",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1680,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// One email to you listing every new reply, so nothing waits until tomorrow's digest.\nconst cfg = $('Config').first().json;\nconst leads = Object.fromEntries($('Select Active').all().map(i => [i.json.id, i.json]));\nconst replies = $input.all().map(i => i.json).filter(r => r._alert);\nif (!replies.length) return [];\n\nconst lines = replies.map(r => {\n  const l = leads[r.id] || {};\n  return `• ${l.business} (${l.city}) — ${r.status.toUpperCase()}\\n  ${l.email}\\n  ${r.notes || ''}\\n  https://mail.google.com/mail/u/0/#all/${l.thread_id}`;\n});\nconst body = `You have ${replies.length} new repl${replies.length === 1 ? 'y' : 'ies'}. Answer within the hour if you can — speed wins first clients.\\n\\n${lines.join('\\n\\n')}`;\n\nreturn [{ json: { request: { raw: buildRaw({ to: cfg.ALERT_EMAIL, subject: `🔥 ${replies.length} new lead repl${replies.length === 1 ? 'y' : 'ies'}`, body }) } } }];\n"
+      },
+      "id": "f8b0efbc-eec8-4b25-8aa5-7bf63d8b1e96",
+      "name": "Reply Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "ba2a8aa0-176b-4c3c-a822-282b854bb9ca",
+      "name": "Email Me Replies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Select Active",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Active": {
+      "main": [
+        [
+          {
+            "node": "Get Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Thread": {
+      "main": [
+        [
+          {
+            "node": "Analyze Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Threads": {
+      "main": [
+        [
+          {
+            "node": "Follow-ups Only",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Status Only",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reply Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-ups Only": {
+      "main": [
+        [
+          {
+            "node": "Gmail Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Merge Follow-ups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Follow-ups": {
+      "main": [
+        [
+          {
+            "node": "Update Follow-ups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status Only": {
+      "main": [
+        [
+          {
+            "node": "Update Statuses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Alert": {
+      "main": [
+        [
+          {
+            "node": "Email Me Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}

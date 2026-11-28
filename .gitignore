@@ -1,0 +1,12 @@
+# private settings (copy config.example.json -> config.json)
+config.json
+.env
+# demo videos are hosted on the portfolio, not in git
+demos/
+*.mp4
+links.txt
+# runtime
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

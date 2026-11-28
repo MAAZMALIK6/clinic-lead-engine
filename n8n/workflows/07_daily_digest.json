@@ -1,0 +1,372 @@
+{
+  "id": "LeadEngineWf0700",
+  "name": "Lead Engine 07 · Morning digest",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ab8bf35e-f7f5-466a-80c6-48bf2e179cc5",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 9 * * 1-6"
+            }
+          ]
+        }
+      },
+      "id": "cf2442e1-b544-42f4-ae2d-da773f992a2b",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9c2559a0-1662-4fdb-ab67-8f712cd86e28",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "bdf6b36d-5098-43f3-b7c8-11502afae1d3",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "cfac93af-1288-4bfa-9490-a74032363377",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "82b9ba82-daa7-4ce4-bb6c-47da0ba186f4",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "fae710b2-2a46-4d12-952b-40ecfa46e067",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "ede76336-e2cc-435e-b62b-0d8259a76df5",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "39c98d0a-63b1-43d5-bf3f-625d39e59a93",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "b4230ab4-d000-401b-923d-0d60fbacaf17",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "d444d675-5eea-49ac-b2e4-658c5ac5e96d",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "0ee6b8ed-3b3c-466a-8743-576a1ce63630",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "a07a6b9b-5790-4b3a-b99d-2a7a3b1da790",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "391ebf7d-39a6-4831-a6aa-d543c8590be1",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "3530237c-fd36-4a25-ba35-c9b271d77b91",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "311b5000-517c-4f80-a105-dfaa8387d7a8",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "dafeaf0e-aa96-4afb-83ca-2aaa53a6ef4d",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "4f0b1208-154b-4863-987b-c2dd4c72a367",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "1a45f12b-d0bf-49da-95c0-72cd45485885",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "e9c1694b-6543-47a7-a07f-6c4c495f014c",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "20654635-a44b-460a-9e4f-ef7c6a28074f",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "e177f31d-4a1f-4ad3-8473-27c10755de83",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "f39068c0-5c15-4f9a-9587-47dd7b5c18b7",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "add13659-4519-41e1-8016-2c674bfa052d",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ab360159-3552-4c3f-b914-26d2ac6662f8",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "cdfe029f-41d7-4c83-971e-ab316c3636a9",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Community",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "2836515a-7ead-46ca-a9bd-695eda5886f4",
+      "name": "Read Community",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// Morning email: what needs you today, in the order that wins clients fastest.\nconst cfg = $('Config').first().json;\nconst leads = $('Read Leads').all().map(i => i.json).filter(r => r.id);\nconst posts = $('Read Community').all().map(i => i.json).filter(r => r.id);\nconst now = Date.now();\n\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst count = (pred) => leads.filter(pred).length;\nconst st = (re) => (r) => re.test(r.status || '');\nconst byScore = (a, b) => Number(b.score) - Number(a.score);\nconst recent = (iso, hours) => iso && now - new Date(iso).getTime() < hours * 3600e3;\n\nconst funnel = [\n  ['Found', leads.length],\n  ['Email found', count(r => r.email)],\n  ['Qualified (not yet emailed)', count(st(/^qualified$/))],\n  ['Draft waiting for you', count(st(/_?drafted$/))],\n  ['Contacted', count(r => Number(r.sent_count) > 0)],\n  ['Replied', count(st(/^(replied|call|won|lost)$/))],\n  ['Calls booked', count(st(/^(call|won)$/))],\n  ['Won', count(st(/^won$/))],\n  ['Opted out / bounced', count(st(/^(opt_out|bounced)$/))],\n];\nconst contacted = funnel[4][1];\nconst replyRate = contacted ? Math.round((funnel[5][1] / contacted) * 100) : 0;\n\nconst replies = leads.filter(st(/^replied$/));\nconst drafts = leads.filter(st(/_?drafted$/));\nconst inSequence = leads.filter(st(/^(drafted|sent|fu[1-3]_(drafted|sent))$/));\nconst linkedin = inSequence.filter(r => !r.linkedin_done).sort(byScore).slice(0, 10);\nconst looms = inSequence.filter(r => Number(r.score) >= 80 && !r.loom_done).sort(byScore).slice(0, 3);\nconst community = posts.filter(p => recent(p.found_at, 24) && p.status !== 'done').sort((a, b) => b.intent_score - a.intent_score).slice(0, 8);\n\nconst section = (title, inner) => `<h2 style=\"font:600 16px sans-serif;margin:28px 0 8px\">${title}</h2>${inner}`;\nconst empty = (msg) => `<p style=\"color:#666;margin:0\">${msg}</p>`;\nconst link = (url, text) => `<a href=\"${esc(url)}\">${esc(text)}</a>`;\n\nlet html = `<div style=\"font:14px/1.5 sans-serif;color:#222;max-width:680px\">`;\nhtml += `<p>Contacted <b>${contacted}</b> clinics so far · reply rate <b>${replyRate}%</b>. Target: 25 emails, 10 LinkedIn touches and 2-3 Looms a day.</p>`;\n\nhtml += section(`1. Reply to these first (${replies.length})`, replies.length\n  ? '<ul>' + replies.map(r => `<li><b>${esc(r.business)}</b> (${esc(r.city)}) – ${esc(r.email)}<br><i>${esc(r.notes)}</i><br>${link('https://mail.google.com/mail/u/0/#all/' + r.thread_id, 'Open thread')}</li>`).join('') + '</ul>'\n  : empty('No open replies.'));\n\nhtml += section(`2. Review and send Gmail drafts (${drafts.length})`, drafts.length\n  ? `<p>${link('https://mail.google.com/mail/u/0/#drafts', 'Open Drafts')} — read each one, fix anything off, hit send. Top ones: ${drafts.sort(byScore).slice(0, 5).map(r => esc(r.business)).join(', ')}.</p>`\n  : empty('No drafts waiting.'));\n\nhtml += section(`3. LinkedIn touches (${linkedin.length})`, linkedin.length\n  ? '<ol>' + linkedin.map(r => `<li><b>${esc(r.business)}</b>, ${esc(r.city)} – ${link(r.linkedin_search_url, 'find owner')}<br><span style=\"color:#444\">${esc(firstPerson(r.linkedin_note))}</span></li>`).join('') + '</ol><p style=\"color:#666\">Connect without a note, send the message once they accept, then put \"yes\" in linkedin_done.</p>'\n  : empty('Nothing to do on LinkedIn today.'));\n\nhtml += section(`4. Loom video audits (${looms.length})`, looms.length\n  ? looms.map(r => `<p><b>${esc(r.business)}</b> – ${link(r.website, r.website)} · angle: ${esc(r.angle)}<br><pre style=\"white-space:pre-wrap;background:#f6f6f6;padding:8px\">${esc(firstPerson(r.loom_script))}</pre></p>`).join('') + '<p style=\"color:#666\">Reply to their email thread with the Loom link, then put \"yes\" in loom_done.</p>'\n  : empty('No leads at 80+ waiting for a Loom.'));\n\nhtml += section(`5. Community threads (${community.length})`, community.length\n  ? community.map(p => `<p>${link(p.url, p.title)} <span style=\"color:#666\">(${esc(p.source)}${p.subreddit ? ' r/' + esc(p.subreddit) : ''}, intent ${esc(p.intent_score)})</span><br><span style=\"color:#444\">${esc(String(p.suggested_reply).slice(0, 600))}</span></p>`).join('')\n  : empty('No new threads in the last 24h.'));\n\nhtml += section('Funnel', '<table cellpadding=\"4\" style=\"border-collapse:collapse\">' +\n  funnel.map(([k, v]) => `<tr><td style=\"border-bottom:1px solid #eee\">${k}</td><td style=\"border-bottom:1px solid #eee;text-align:right\"><b>${v}</b></td></tr>`).join('') + '</table>');\nhtml += '</div>';\n\nconst subject = `Lead engine: ${replies.length} replies, ${drafts.length} drafts, ${linkedin.length} LinkedIn, ${community.length} threads`;\nreturn [{ json: { request: { raw: buildRaw({ to: cfg.ALERT_EMAIL, subject, body: html, html: true }) } } }];\n"
+      },
+      "id": "e88bcd25-cd48-4e2b-b236-e8312244ba83",
+      "name": "Build Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "a0d56bf9-aa26-4c17-a972-f46f9abe9b94",
+      "name": "Email Digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        100
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Read Community",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Community": {
+      "main": [
+        [
+          {
+            "node": "Build Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Digest": {
+      "main": [
+        [
+          {
+            "node": "Email Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "id": "LeadEngineWf0600",
+  "name": "Lead Engine 06 · Community monitor (Reddit + HN)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4bf29815-8148-4951-be7d-1c433c235bc3",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 */2 * * *"
+            }
+          ]
+        }
+      },
+      "id": "b50bdb0c-46fe-4e9d-b057-046949b8c68e",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "22f80560-6310-4393-af8f-684c4f7faadd",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "2b07707e-3cb9-4979-bfd8-0cb30b41dd22",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "6700bba2-fcac-43ce-92d6-9365e5ab5206",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "5988e2c9-d78b-4228-b36b-1aa01600568d",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "946d0704-4481-43d9-9f38-7308b0d18679",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "43a31162-0e53-4f6c-bd70-47e3681a4200",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "e249ca02-1a7c-4ef4-a489-2cc7ed354f95",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "6bcf9c07-8395-43d0-a54e-6704bccb3855",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "874dced4-1f71-489d-9bd6-b7a50399a7c8",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "f16196b2-a565-4eb6-a56b-7c05d1834042",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "af664c7e-fe5b-4141-a9e1-b0ab103b2cfc",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "171e6953-44cd-4ea9-a5cb-9f418be714b9",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "07b5b1f3-1d38-49d0-8909-297722993efc",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "503e9402-7fae-43af-98ee-8ed9b0b7ca77",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "9788545c-5255-4931-92b9-7847e360878b",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "8669d0cb-aeca-4b37-86de-412e7fe36885",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "7be9d928-db50-4653-8873-13a7fbacf034",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "7f6cea20-2e47-407b-bb10-7cda273cf3a0",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "28bd6d15-291f-4df1-9ba3-487be4fbe2c8",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "71cb214d-94f2-4222-89ac-14e311298160",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "59db2d51-30e8-4098-bc87-0cf4c5b4fad0",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "d1523bae-2f3f-4613-926f-d32d4781212b",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6184629e-7e99-4dd9-aa73-00c64227d301",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Community",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "8502bf6f-fee7-4e51-a132-e1b9100b6e8a",
+      "name": "Read Community",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Searches Reddit (RSS, which works without an API key) and Hacker News for people\n// asking for exactly what you sell.\nconst cfg = $('Config').first().json;\nconst subs = cfg.REDDIT_SUBREDDITS;\n\nconst QUERIES = [\n  '(n8n OR zapier OR \"make.com\") AND (hiring OR \"looking for\" OR \"need someone\" OR help OR freelancer)',\n  '(\"voice agent\" OR \"AI receptionist\" OR \"answering service\" OR \"virtual receptionist\") AND (clinic OR dental OR spa OR business)',\n  '(\"whatsapp bot\" OR \"whatsapp automation\" OR \"whatsapp chatbot\")',\n  '(dental OR dentist OR \"med spa\" OR clinic) AND (\"missed calls\" OR receptionist OR chatbot OR automation OR \"front desk\")',\n];\n\nconst since = Math.floor(Date.now() / 1000) - 2 * 86400;\nconst reddit = QUERIES.map(q => ({\n  json: {\n    source: 'reddit',\n    url: `https://www.reddit.com/r/${subs}/search.rss?q=${encodeURIComponent(q)}&restrict_sr=1&sort=new&t=week&limit=50`,\n  },\n}));\nconst hn = ['n8n', 'AI receptionist', 'whatsapp automation'].map(q => ({\n  json: {\n    source: 'hn',\n    url: `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(q)}&tags=(story,comment)&hitsPerPage=30&numericFilters=created_at_i>${since}`,\n  },\n}));\n\nreturn [...reddit, ...hn];\n"
+      },
+      "id": "43ec4fa9-fcee-4f6d-841b-0fd798e6eb9e",
+      "name": "Build Requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $('Config').first().json.REDDIT_USER_AGENT }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 10000
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "bb33a72a-b2e2-430c-a338-a211fc543d9e",
+      "name": "Fetch Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keeps posts where someone wants to buy help (not other freelancers advertising),\n// skips ones already logged, and ranks them by buying intent.\nconst requests = $('Build Requests').all().map(i => i.json);\nconst seen = new Set($('Read Community').all().map(i => String(i.json.id || '')).filter(Boolean));\nconst now = new Date().toISOString();\n\nconst HIRE = /\\[hiring\\]|\\[task\\]|\\bhiring\\b|looking for (someone|a |an )|need (someone|help|a dev|a developer|an expert|a freelancer)|\\bpaid\\b|\\bbudget\\b|will pay|recommend (a|an|someone)|who can (build|set up|help)|anyone (built|know|recommend)/i;\nconst TOPIC = /n8n|zapier|make\\.com|automat|chat ?bot|whatsapp|voice agent|ai receptionist|answering service|virtual receptionist|\\bcrm\\b|gohighlevel|hubspot|missed calls|vapi|retell|front desk/i;\nconst CLINIC = /dental|dentist|clinic|med ?spa|aesthetic|practice|patients?|salon|physio|chiropract/i;\nconst SELLER = /\\[for hire\\]|\\[offer\\]|i (will|can) build|dm me for|my agency|we build/i;\n\nconst decode = (s) => String(s || '')\n  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").replace(/&amp;/g, '&');\nconst strip = (html) => decode(html).replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();\nconst tag = (xml, name) => (xml.match(new RegExp(`<${name}[^>]*>([\\\\s\\\\S]*?)</${name}>`)) || [])[1] || '';\n\nconst posts = [];\n$input.all().forEach((item, i) => {\n  const src = requests[i] ? requests[i].source : '';\n  const body = typeof item.json.data === 'string' ? item.json.data : '';\n  if (src === 'reddit') {\n    for (const entry of body.split('<entry>').slice(1)) {\n      const id = tag(entry, 'id');\n      if (!id.startsWith('t3_')) continue;\n      posts.push({\n        id: 'reddit_' + id.slice(3), source: 'reddit',\n        subreddit: (entry.match(/<category term=\"([^\"]+)\"/) || [])[1] || '',\n        title: decode(tag(entry, 'title')),\n        url: (entry.match(/<link href=\"([^\"]+)\"/) || [])[1] || '',\n        author: tag(tag(entry, 'author'), 'name').replace(/^\\/u\\//, ''),\n        posted_at: tag(entry, 'published') || tag(entry, 'updated'),\n        text: strip(tag(entry, 'content')).replace(/\\s*submitted by .*$/, ''),\n      });\n    }\n  } else if (src === 'hn') {\n    let data = {};\n    try { data = JSON.parse(body); } catch (e) { /* skip failed request */ }\n    for (const h of data.hits || []) {\n      posts.push({\n        id: 'hn_' + h.objectID, source: 'hn', subreddit: '', title: h.title || h.story_title || '(comment)',\n        url: `https://news.ycombinator.com/item?id=${h.objectID}`, author: h.author,\n        posted_at: new Date(h.created_at_i * 1000).toISOString(),\n        text: strip(h.comment_text || h.story_text || ''),\n      });\n    }\n  }\n});\n\nconst out = [];\nfor (const p of posts) {\n  if (seen.has(p.id)) continue;\n  seen.add(p.id);\n  const all = `${p.title}\\n${p.text}`;\n  if (SELLER.test(all)) continue;\n  const matched = [HIRE.test(all) && 'hiring', TOPIC.test(all) && 'topic', CLINIC.test(all) && 'clinic'].filter(Boolean);\n  const intent = (matched.includes('hiring') ? 50 : 0) + (matched.includes('topic') ? 30 : 0) + (matched.includes('clinic') ? 20 : 0);\n  if (intent < 50) continue;\n  out.push({\n    json: {\n      id: p.id, source: p.source, subreddit: p.subreddit, title: p.title, url: p.url, author: p.author,\n      posted_at: p.posted_at, snippet: p.text.replace(/\\s+/g, ' ').slice(0, 500),\n      intent_score: intent, matched_keywords: matched.join(', '), status: 'new', found_at: now,\n    },\n  });\n}\n\nout.sort((a, b) => b.json.intent_score - a.json.intent_score);\nreturn out.slice(0, 15);\n"
+      },
+      "id": "c5db1677-4cae-4f08-a192-754eab45e753",
+      "name": "Normalize Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Asks Gemini for a genuinely helpful reply you can post (or adapt) under each thread.\nconst cfg = $('Config').first().json;\n\nreturn $input.all().map(({ json: post }) => ({\n  json: {\n    ...post,\n    gemini_body: {\n      contents: [{\n        role: 'user',\n        parts: [{\n          text: `You are ${cfg.SENDER_NAME}, a freelance n8n / AI automation developer (voice receptionists, WhatsApp AI bots, CRM automation).\nDraft a reply to this ${post.source === 'reddit' ? 'Reddit' : 'Hacker News'} post. Rules:\n- Lead with real, specific help: how you would approach their problem in 2-4 concrete steps (tools, n8n nodes, pitfalls).\n- Only at the end, one soft line offering to help or share a demo if they want. No links, no hard sell, no emojis.\n- Under 120 words. Sound like a helpful practitioner, not an ad.\n\nTitle: ${post.title}\nPost: ${post.snippet}`,\n        }],\n      }],\n      generationConfig: { temperature: 0.6 },\n    },\n  },\n}));\n"
+      },
+      "id": "a417e42f-2c9c-4c94-b116-794bcac8e603",
+      "name": "Build Reply Prompts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.GEMINI_MODEL }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 7000
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "2926a459-0356-45b9-8d6c-18b0df595f09",
+      "name": "Gemini Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        100
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Attaches the drafted reply to each post for the Community tab.\nconst posts = $('Build Reply Prompts').all().map(i => i.json);\n\nreturn $input.all().map((item, i) => {\n  const { gemini_body, ...post } = posts[i];\n  const parts = item.json.candidates?.[0]?.content?.parts || [];\n  post.suggested_reply = (parts.find(p => p.text && !p.thought) || {}).text || '';\n  return { json: post };\n});\n"
+      },
+      "id": "5dc76138-1900-4f01-95f2-533f58423acb",
+      "name": "Finalize Posts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Community",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "d96ff290-b36d-460b-bc12-960031988e50",
+      "name": "Append Community",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// Emails you straight away when someone is clearly looking to hire.\nconst cfg = $('Config').first().json;\nconst hot = $input.all().map(i => i.json).filter(p => Number(p.intent_score) >= 80);\nif (!hot.length) return [];\n\nconst body = hot\n  .map(p => `• [${p.source}${p.subreddit ? ' r/' + p.subreddit : ''}] ${p.title}\\n  ${p.url}\\n\\n  Suggested reply:\\n  ${String(p.suggested_reply).replace(/\\n/g, '\\n  ')}`)\n  .join('\\n\\n----\\n\\n');\n\nreturn [{\n  json: {\n    request: {\n      raw: buildRaw({\n        to: cfg.ALERT_EMAIL,\n        subject: `${hot.length} people asking for automation help`,\n        body: `Reply early. The first helpful answer usually gets the DM.\\n\\n${body}`,\n      }),\n    },\n  },\n}];\n"
+      },
+      "id": "074a1e40-1290-447f-ade6-f90d4880ea08",
+      "name": "Hot Post Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "b4ddcace-75b1-4cd2-8653-1f15c99334f0",
+      "name": "Email Me Hot Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        220
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Community",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Community": {
+      "main": [
+        [
+          {
+            "node": "Build Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Requests": {
+      "main": [
+        [
+          {
+            "node": "Fetch Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Posts": {
+      "main": [
+        [
+          {
+            "node": "Normalize Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Posts": {
+      "main": [
+        [
+          {
+            "node": "Build Reply Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Reply Prompts": {
+      "main": [
+        [
+          {
+            "node": "Gemini Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Reply": {
+      "main": [
+        [
+          {
+            "node": "Finalize Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Posts": {
+      "main": [
+        [
+          {
+            "node": "Append Community",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Hot Post Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot Post Alert": {
+      "main": [
+        [
+          {
+            "node": "Email Me Hot Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}

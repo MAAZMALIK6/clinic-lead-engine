@@ -1,0 +1,38 @@
+{
+  "SHEET_ID": "YOUR_GOOGLE_SHEET_ID",
+  "ALERT_EMAIL": "you@example.com",
+  "SENDER_NAME": "Your Name",
+  "SENDER_TITLE": "AI automation for clinics",
+  "POSTAL_ADDRESS": "Your business postal address (required in cold email footers)",
+  "PORTFOLIO_URL": "https://your-portfolio.example",
+  "LINKEDIN_URL": "https://www.linkedin.com/in/your-profile",
+  "UPWORK_URL": "",
+  "FIVERR_URL": "",
+  "TIMEZONE": "Asia/Karachi",
+  "GEMINI_MODEL": "gemini-2.5-flash",
+  "GEMINI_FALLBACK_MODEL": "gemini-2.5-flash-lite",
+  "TARGETS_PER_RUN": 2,
+  "ENRICH_BATCH": 40,
+  "QUALIFY_BATCH": 35,
+  "MIN_SCORE": 60,
+  "DAILY_CAP": 25,
+  "AUTO_SEND": false,
+  "FOLLOWUP_DAYS": "3,4,7",
+  "REDDIT_SUBREDDITS": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+  "OSM_USER_AGENT": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+  "REDDIT_USER_AGENT": "windows:clinic-lead-monitor:v1.0 (personal use)",
+  "CREDENTIALS": {
+    "googleSheetsOAuth2Api": {
+      "id": "",
+      "name": "Google Sheets account"
+    },
+    "gmailOAuth2": {
+      "id": "",
+      "name": "Gmail account"
+    },
+    "googlePalmApi": {
+      "id": "",
+      "name": "Google Gemini(PaLM) Api account"
+    }
+  }
+}

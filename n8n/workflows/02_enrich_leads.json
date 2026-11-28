@@ -1,0 +1,333 @@
+{
+  "id": "LeadEngineWf0200",
+  "name": "Lead Engine 02 · Enrich websites (email, booking, chat, pain)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9dc90650-5a01-4f71-81d0-2e226a640ee9",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 7,12,17 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "79adb9fe-d92f-4fa4-8724-d8d127be0e6d",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc9c7adf-553c-4c7a-858e-40039544db9f",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "8d6b9cba-3167-448d-944a-be15d0024854",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "69276322-ef35-4e13-a3b7-bd7b7db22213",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "cf4ad15d-6a15-4758-9770-65559a16caa9",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "6a4d55ce-19b8-4355-a9e6-294221a9bfe9",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "bf3eb7d7-a643-4c56-ba0c-9a7135b5a968",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "844dc201-1747-4d71-bded-e8e8125e638e",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "5a58770b-4303-474a-a255-ac693c5b4011",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cef59ec9-ba66-4e1d-b2b9-b2b05a6ce03e",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a9ba2f52-342c-4392-846c-58fa5e4c0e1f",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "ab725504-486f-4bf5-b9bc-45f62e93ac20",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "aa50d57d-1423-47c0-8f68-898606fc863d",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "2ad2e7c2-3e1e-47b8-be60-3a4e0ed785fc",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "d8a6c265-9ab3-4b25-9ff4-f2e3bcdb55aa",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "e7a35d4c-cb3d-48e5-98b5-40ea16fdefef",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "826de9ef-baea-4aef-837d-6a3af463bb7f",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "c73c0a88-389f-4148-a339-6301b40e0c7d",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "3365e936-9985-4083-bc9a-e69ff1b6335c",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "bf0657f3-f535-4520-ae8d-c7aea35c2869",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "211fb5e3-8120-441f-907c-c9dbe1469fe2",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "3f80e547-a246-42a2-9a78-8a40df03ce13",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "34b19c06-7f99-491f-9647-df178fa36d23",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2990c604-9d1f-4879-920c-9b62be2b0d5a",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "dbf47260-62c1-4fcc-9c4a-7e4de34959e6",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Visits each clinic's website to find an email and spot what they already use\n// (online booking, chat, WhatsApp), then reads their reviews for front-desk pain.\nconst cfg = $('Config').first().json;\nconst batch = Number(cfg.ENRICH_BATCH) || 40;\nconst leads = $input.all().map(i => i.json).filter(r => r.id && r.status === 'new').slice(0, batch);\n\nconst UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';\n\nconst fetchPage = async (url) => {\n  try {\n    const res = await this.helpers.httpRequest({\n      method: 'GET',\n      url,\n      timeout: 15000,\n      headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' },\n    });\n    return typeof res === 'string' ? res : JSON.stringify(res);\n  } catch (e) {\n    return '';\n  }\n};\n\nconst domainOf = (url) => {\n  try { return new URL(url).hostname.replace(/^www\\./, '').toLowerCase(); } catch (e) { return ''; }\n};\n\n// Cloudflare hides emails as hex with the first byte as an XOR key.\nconst decodeCf = (hex) => {\n  const key = parseInt(hex.slice(0, 2), 16);\n  let s = '';\n  for (let i = 2; i < hex.length; i += 2) s += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);\n  return s;\n};\n\nconst EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,24}/gi;\nconst JUNK_EMAIL = /\\.(png|jpe?g|gif|svg|webp|css|js)$|sentry|wixpress|example\\.|domain\\.com|@email\\.com|yourname|yourdomain|godaddy|noreply|no-reply|donotreply|webmaster@|privacy@|u00/i;\n\nconst extractEmails = (html) => {\n  const found = new Set();\n  for (const m of html.matchAll(/data-cfemail=\"([0-9a-f]+)\"/gi)) found.add(decodeCf(m[1]));\n  for (const m of html.matchAll(/email-protection#([0-9a-f]+)/gi)) found.add(decodeCf(m[1]));\n  const text = html\n    .replace(/&#64;|&#x40;|%40|\\\\u0040/gi, '@')\n    .replace(/\\s*[\\[(]\\s*at\\s*[\\])]\\s*/gi, '@')\n    .replace(/\\s*[\\[(]\\s*dot\\s*[\\])]\\s*/gi, '.');\n  for (const m of text.match(EMAIL_RE) || []) found.add(m);\n  return [...found]\n    .map(e => e.toLowerCase().replace(/^mailto:/, '').replace(/[.,;:]+$/, ''))\n    .filter(e => !JUNK_EMAIL.test(e) && e.length < 80);\n};\n\n// Same-domain inboxes that a front desk or owner actually reads come first.\nconst PREFERRED = ['info', 'hello', 'contact', 'reception', 'office', 'appointments', 'bookings', 'enquiries', 'admin', 'frontdesk'];\nconst rankEmails = (emails, domain) => {\n  const score = (e) => {\n    const [local, host] = e.split('@');\n    let s = 0;\n    if (host === domain || host.endsWith('.' + domain) || domain.endsWith('.' + host)) s += 10;\n    const p = PREFERRED.indexOf(local);\n    if (p >= 0) s += 5 - p * 0.1;\n    if (/^(dr|doctor)/.test(local)) s += 3;\n    return s;\n  };\n  return [...new Set(emails)].sort((a, b) => score(b) - score(a));\n};\n\nconst SUBPAGE_RE = /href=[\"']([^\"'#]*(contact|about|book|appointment|location|team)[^\"'#]*)[\"']/gi;\nconst findSubpages = (html, base) => {\n  const urls = new Set();\n  for (const m of html.matchAll(SUBPAGE_RE)) {\n    try {\n      const u = new URL(m[1], base);\n      if (domainOf(u.href) === domainOf(base)) urls.add(u.href.split('?')[0]);\n    } catch (e) { /* ignore bad links */ }\n  }\n  return [...urls].sort((a, b) => (/contact/i.test(b) ? 1 : 0) - (/contact/i.test(a) ? 1 : 0)).slice(0, 2);\n};\n\nconst detect = (html, table) => table.filter(([, re]) => re.test(html)).map(([name]) => name);\n\nconst BOOKING = [\n  ['NexHealth', /nexhealth/], ['Zocdoc', /zocdoc/], ['LocalMed', /localmed/], ['Calendly', /calendly\\.com/],\n  ['Acuity', /acuityscheduling/], ['Fresha', /fresha\\.com/], ['Vagaro', /vagaro/], ['Mindbody', /mindbody|healcode/],\n  ['Boulevard', /joinblvd|boulevard\\.io/], ['Jane', /janeapp/], ['Setmore', /setmore/], ['Square Appointments', /squareup\\.com\\/appointments|square\\.site\\/book/],\n  ['Dentally', /dentally/], ['CareStack', /carestack/], ['Phorest', /phorest/], ['Pabau', /pabau/], ['Treatwell', /treatwell/],\n  ['Doctolib', /doctolib/], ['HotDoc', /hotdoc/], ['HealthEngine', /healthengine/], ['Practo', /practo/], ['Okadoc', /okadoc/],\n  ['Generic online booking', /book (an )?(appointment )?online|online booking|schedule online|request an appointment/],\n];\nconst CHAT = [\n  ['Intercom', /intercom/], ['Drift', /drift\\.com|js\\.driftt/], ['Tawk.to', /tawk\\.to/], ['LiveChat', /livechatinc/],\n  ['Crisp', /crisp\\.chat/], ['Tidio', /tidio/], ['HubSpot chat', /usemessages\\.com|hs-scripts/], ['Zendesk', /zopim|zdassets/],\n  ['Podium', /podium\\.com/], ['Birdeye', /birdeye/], ['Weave', /getweave/], ['Freshchat', /freshchat|wchat\\.freshchat/],\n  ['Olark', /olark/], ['Smartsupp', /smartsupp/], ['ManyChat', /manychat/], ['Botpress', /botpress/], ['Voiceflow', /voiceflow/],\n  ['GoHighLevel chat', /leadconnectorhq|msgsndr/],\n];\nconst TECH = [\n  ['HubSpot', /hs-scripts|hubspot/], ['GoHighLevel', /leadconnectorhq|msgsndr|gohighlevel/], ['Mailchimp', /mailchimp|list-manage/],\n  ['WordPress', /wp-content/], ['Wix', /wixstatic|wix\\.com/], ['Squarespace', /squarespace/], ['Google Ads', /googleadservices|gtag\\/js\\?id=aw-/],\n  ['Meta Pixel', /connect\\.facebook\\.net\\/.*fbevents/],\n];\nconst WHATSAPP = /wa\\.me\\/|api\\.whatsapp\\.com|whatsapp:\\/\\/|web\\.whatsapp\\.com/;\n\nconst PAIN = [\n  ['missed_calls', /(no ?one|nobody) (ever )?(answer|answers|answered|picks? up|picked up)|could ?n[o']?t get through|never answer|did ?n[o']?t answer|voicemail|on hold|kept calling|hard to reach|always busy|unreachable|phone (just )?rings/],\n  ['slow_response', /never (got|heard) back|no (response|reply)|did ?n[o']?t (call|get) back|never called back|slow to (respond|reply)|took (days|forever) to (respond|reply|get back)|still waiting/],\n  ['booking_friction', /hard to (book|schedule|get an appointment)|could ?n[o']?t (book|schedule)|double.?booked|wait(ed)? (weeks|months) for an appointment|no appointments available/],\n  ['front_desk', /(front desk|receptionist|reception|staff on the phone)[^.]{0,30}(rude|unhelpful|unprofessional|overwhelmed|disorganized|disorganised)/],\n];\n\nconst ruleScore = (lead, r) => {\n  let s = 30;\n  if (r.has_online_booking === 'no') s += 15;\n  if (r.has_chat_widget === 'no') s += 15;\n  const pains = r.pain_signals.split(', ');\n  if (pains.includes('missed_calls')) s += 25;\n  if (pains.includes('slow_response')) s += 15;\n  if (pains.includes('booking_friction')) s += 10;\n  if (pains.includes('front_desk')) s += 10;\n  const reviews = Number(lead.review_count) || 0;\n  if (lead.review_count === '' || lead.review_count == null) s += 10; // no review data: stay neutral\n  else if (reviews >= 40 && reviews <= 1200) s += 10;\n  else if (reviews > 2500) s -= 15;\n  if (lead.region === 'GCC' && r.has_whatsapp_link === 'no') s += 5;\n  return Math.max(0, Math.min(100, s));\n};\n\nconst enrichOne = async (lead) => {\n  const now = new Date().toISOString();\n  if (!lead.website) {\n    // Map listing had an email but no website: nothing to scan, still worth emailing.\n    const result = { id: lead.id, email: lead.email || '', has_online_booking: 'unknown', has_chat_widget: 'unknown', has_whatsapp_link: 'unknown', pain_signals: '', updated_at: now };\n    result.rule_score = ruleScore(lead, result);\n    result.status = result.email ? 'enriched' : 'no_email';\n    return result;\n  }\n  const home = await fetchPage(lead.website);\n  if (!home) {\n    return lead.email\n      ? { id: lead.id, status: 'enriched', has_online_booking: 'unknown', has_chat_widget: 'unknown', has_whatsapp_link: 'unknown', pain_signals: '', rule_score: 40, updated_at: now }\n      : { id: lead.id, status: 'site_down', updated_at: now };\n  }\n\n  const subpages = findSubpages(home, lead.website);\n  const extra = await Promise.all(subpages.map(fetchPage));\n  const all = [home, ...extra].join('\\n');\n  const html = all.toLowerCase();\n\n  const emails = rankEmails([...extractEmails(all), ...(lead.email ? [lead.email] : [])], domainOf(lead.website));\n  const booking = detect(html, BOOKING);\n  const chat = detect(html, CHAT);\n  const pains = detect(String(lead.reviews_snippet || '').toLowerCase(), PAIN);\n\n  const result = {\n    id: lead.id,\n    email: emails[0] || '',\n    alt_emails: emails.slice(1, 4).join(', '),\n    contact_page: subpages.find(u => /contact/i.test(u)) || subpages[0] || '',\n    has_online_booking: booking.length ? 'yes' : 'no',\n    booking_tool: booking.join(', '),\n    has_chat_widget: chat.length ? 'yes' : 'no',\n    chat_tool: chat.join(', '),\n    has_whatsapp_link: WHATSAPP.test(html) ? 'yes' : 'no',\n    tech_signals: detect(html, TECH).join(', '),\n    pain_signals: pains.join(', '),\n    updated_at: now,\n  };\n  result.rule_score = ruleScore(lead, result);\n  result.status = result.email ? 'enriched' : 'no_email';\n  return result;\n};\n\nconst out = [];\n// 8 sites at a time keeps a 40-lead batch well inside n8n's 5-minute Code-node limit.\nfor (let i = 0; i < leads.length; i += 8) {\n  const chunk = await Promise.all(leads.slice(i, i + 8).map(enrichOne));\n  out.push(...chunk);\n}\nreturn out.map(json => ({ json }));\n"
+      },
+      "id": "e34b11cc-b670-40ac-8856-cba1a601cdd6",
+      "name": "Scrape & Detect",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "0fe7b471-8021-4035-91c3-c5baa2d9adbe",
+      "name": "Update Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        960,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Scrape & Detect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape & Detect": {
+      "main": [
+        [
+          {
+            "node": "Update Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}

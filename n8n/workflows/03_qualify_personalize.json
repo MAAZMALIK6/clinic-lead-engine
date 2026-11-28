@@ -1,0 +1,479 @@
+{
+  "id": "LeadEngineWf0300",
+  "name": "Lead Engine 03 · Qualify & personalize with Gemini",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d6df3bac-497a-463b-ad8f-37fadf836c51",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8,14 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "50e1a87b-f6b5-4936-8241-c71455ab33d4",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "10d6f289-a49e-4715-8a68-db520380159d",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "ae953b9f-3649-42b1-a34a-05b4ce7f340c",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "99947d29-4eff-4f43-a6d7-f128285d0798",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "6da1f97e-cd42-4741-892f-f2217d2bd99b",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "090f649f-4d71-46d3-bb42-845f6c85123f",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "de127d69-9291-494f-a5d0-f6b76429e6d8",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "b8b173e2-4a9d-4674-9efd-973c25ef4594",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "8c2b8029-70fd-454a-9056-dd17d9a9993f",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "8bae713e-407d-482f-a78e-0bd0fc2c2cc6",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c0266bf9-ec95-4152-bcec-632e992e50fe",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "61888ccc-efc7-4061-a8ba-8ffc14a8ac9f",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "2b2b8fd7-0dc0-496b-886e-bdbbadee991f",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "38e0235e-67fa-4404-bcd0-af06969d1e09",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "27f15dd0-5274-405d-b535-61b9f28f97bf",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "db1eac7e-ee56-4851-a9ac-959c7f17836f",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "844e2a77-fb35-44fb-a7df-50a0af4469b7",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "47ba849e-20cf-4389-acf9-561477055bdf",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "c75a152f-d855-4154-98e1-f9035756d06e",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "3d178ae7-e5bd-40b1-89ec-90afd7e2c5c7",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "c7d11bc3-34dc-4d73-8c98-447b112d8750",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "82a1d5c4-5a5f-4cdd-9475-3970e516239f",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "8ff5d363-2980-43e6-bcac-bf06180c29b2",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8f58fd55-2ffe-4807-9125-e1228758fb07",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "649d787f-5b3c-4a79-8306-4e131900eaf0",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds one Gemini request per enriched lead. The model scores the lead, picks\n// which demo to lead with, and writes the email, LinkedIn message and Loom script.\n// Leads that hit a temporary Gemini error last time (ai_error) are retried.\nconst cfg = $('Config').first().json;\nconst batch = Number(cfg.QUALIFY_BATCH) || 25;\nconst leads = $input.all().map(i => i.json).filter(r => r.id && ['enriched', 'ai_error'].includes(r.status)).slice(0, batch);\n\nconst SYSTEM = `You write cold outreach for ${cfg.SENDER_NAME}, a freelance AI automation developer who builds:\n- AI voice receptionists that answer calls after hours or when the front desk is busy, answer FAQs and book or capture callbacks\n- WhatsApp AI assistants that reply to patient messages instantly, answer treatment/price/hours questions and book consultations\n- Lead and CRM automation (n8n + HubSpot or similar) that replies to every web/ads enquiry instantly, qualifies it and schedules follow-ups\n\n${cfg.SENDER_NAME} has working demos of all three but no clinic clients yet, so NEVER claim or imply past clients, results, case studies or statistics.\n${cfg.SENDER_NAME} works alone: always write in the first person singular (\"I\", \"my\", \"me\"), never \"we\", \"our\", \"us\" or \"my team\".\nWrite like a real person writing to one clinic: plain, specific, short, calm. Use only the facts provided about the clinic; never invent details.\nBanned: revolutionize, game-changer, cutting-edge, leverage, unlock, seamless, elevate, supercharge, transform, \"I hope this finds you well\", emojis, exclamation marks, links.`;\n\nconst angleRules = `Choose angle:\n- \"voice_receptionist\": reviews mention missed calls, voicemail, hold times, slow callbacks or an overwhelmed front desk; also the default for dental clinics outside the GCC.\n- \"whatsapp_bot\": region is GCC, or the site links to WhatsApp but has no chat tool, or the clinic clearly takes enquiries by message.\n- \"lead_crm\": med spa / aesthetics clinics that run ads or consultation forms, or already use HubSpot/GoHighLevel, where enquiry follow-up matters most.`;\n\nconst buildPrompt = (lead) => {\n  const facts = {\n    business: lead.business, niche: lead.niche, city: lead.city, country: lead.country, region: lead.region,\n    rating: lead.rating, review_count: lead.review_count,\n    has_online_booking: lead.has_online_booking, booking_tool: lead.booking_tool,\n    has_chat_widget: lead.has_chat_widget, chat_tool: lead.chat_tool, has_whatsapp_link: lead.has_whatsapp_link,\n    tech_signals: lead.tech_signals, pain_signals_from_reviews: lead.pain_signals,\n    review_excerpts: String(lead.reviews_snippet || '').slice(0, 1500),\n  };\n  const spelling = ['UK/IE/EU', 'ANZ'].includes(lead.region) ? 'Use British spelling.' : 'Use American spelling.';\n\n  return `Clinic data (JSON):\n${JSON.stringify(facts, null, 2)}\n\n${angleRules}\n\nWrite:\n- llm_score (0-100): how likely this clinic has the problem the angle solves AND is an independent practice that could say yes to a small freelancer. Big chains, corporate groups or clinics that already run a chatbot/AI phone tool score low.\n- score_reason: one sentence, factual.\n- first_line: one sentence that opens the email by referencing ONE specific, observed detail (a review theme, no online booking, no chat on the site, WhatsApp link with no assistant). Never quote a negative review word for word; paraphrase gently and never sound accusatory.\n- email_subject: 2-5 plain words, lowercase is fine, no clickbait, no question marks.\n- email_body: 50-90 words that continue AFTER first_line (do not repeat it, no greeting, no sign-off). Say what you would set up for them in one or two sentences, mention you have a short demo, and end with a low-pressure yes/no question such as offering to send a 90-second demo video. No links.\n- linkedin_note: a LinkedIn DM under 450 characters for the owner or practice manager, sent after they accept a connection. Friendly, specific, no pitch-slap, ends with a question.\n- loom_script: a 60-90 second Loom script with timestamps: [0:00] personal hello + what you noticed on their site/reviews, [0:15] the gap and what it costs them, [0:30] show the matching demo video, [1:00] what a free 7-day pilot would look like, [1:15] simple ask.\n${spelling}`;\n};\n\nconst SCHEMA = {\n  type: 'OBJECT',\n  properties: {\n    llm_score: { type: 'INTEGER' },\n    angle: { type: 'STRING', enum: ['voice_receptionist', 'whatsapp_bot', 'lead_crm'] },\n    score_reason: { type: 'STRING' },\n    first_line: { type: 'STRING' },\n    email_subject: { type: 'STRING' },\n    email_body: { type: 'STRING' },\n    linkedin_note: { type: 'STRING' },\n    loom_script: { type: 'STRING' },\n  },\n  required: ['llm_score', 'angle', 'score_reason', 'first_line', 'email_subject', 'email_body', 'linkedin_note', 'loom_script'],\n};\n\nreturn leads.map(lead => ({\n  json: {\n    ...lead,\n    gemini_body: {\n      systemInstruction: { parts: [{ text: SYSTEM }] },\n      contents: [{ role: 'user', parts: [{ text: buildPrompt(lead) }] }],\n      generationConfig: { temperature: 0.7, responseMimeType: 'application/json', responseSchema: SCHEMA },\n    },\n  },\n}));\n"
+      },
+      "id": "1ed452b9-5a4f-4b83-9b26-a53d642adc91",
+      "name": "Build Prompts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.GEMINI_MODEL }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 7000
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "3c6dd08e-73a2-4656-ab59-8ef41c199aa6",
+      "name": "Gemini",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        100
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Re-sends any request the main model rejected (usually \"high demand\") to the fallback model.\n// Always outputs at least one item so the workflow continues; a {skip: true} item is ignored later.\nconst prompts = $('Build Prompts').all().map(i => i.json);\nconst failed = $input.all()\n  .map((item, i) => ({ item, i }))\n  .filter(({ item }) => item.json.error || !item.json.candidates)\n  .map(({ i }) => ({ json: { index: i, gemini_body: prompts[i].gemini_body } }));\n\nreturn failed.length ? failed : [{ json: { skip: true } }];\n"
+      },
+      "id": "e7c1fc81-a2a8-424b-9832-61cfa6f61180",
+      "name": "Retry Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $('Config').first().json.GEMINI_FALLBACK_MODEL }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.gemini_body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 7000
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "a8932e13-9b14-451c-80cd-14c6549ef5a4",
+      "name": "Gemini Fallback Model",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        100
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// --- shared mail helpers (prepended by tools/build_workflows.py) ---\nconst b64 = (s) => Buffer.from(s, 'utf8').toString('base64');\nconst b64url = (s) => b64(s).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');\nconst mimeHeader = (s) => (/^[\\x20-\\x7e]*$/.test(s) ? s : `=?UTF-8?B?${b64(s)}?=`);\n\n// Builds a base64url RFC 2822 message for the Gmail API.\nconst buildRaw = ({ to, subject, body, html = false, inReplyTo = '' }) => {\n  const headers = [\n    `To: ${to}`,\n    `Subject: ${mimeHeader(subject)}`,\n    'MIME-Version: 1.0',\n    `Content-Type: text/${html ? 'html' : 'plain'}; charset=\"UTF-8\"`,\n    'Content-Transfer-Encoding: base64',\n  ];\n  if (inReplyTo) headers.push(`In-Reply-To: ${inReplyTo}`, `References: ${inReplyTo}`);\n  return b64url(headers.join('\\r\\n') + '\\r\\n\\r\\n' + b64(body).replace(/(.{76})/g, '$1\\r\\n'));\n};\n\n// \"Bright Smile Dental - Dr. Jane Doe, DDS\" -> \"Bright Smile Dental\"\nconst shortName = (business) =>\n  String(business || '')\n    .split(/\\s+[-|–—:]\\s+|\\s*\\|\\s*/)[0]\n    .replace(/,?\\s+(llc|ltd|inc|pllc|pc|p\\.c\\.|dds|dmd)\\.?$/i, '')\n    .trim() || 'there';\n\nconst greeting = (lead) => `Hi ${shortName(lead.business)} team,`;\n\nconst signature = (cfg) =>\n  [\n    cfg.SENDER_NAME,\n    `${cfg.SENDER_TITLE} · ${cfg.PORTFOLIO_URL}`,\n    cfg.POSTAL_ADDRESS,\n    '',\n    \"If this isn't relevant, just reply \\\"no\\\" and I won't follow up.\",\n  ].join('\\n');\n\n// Safety net for copy written before the \"I, not we\" rule (or if the model slips): solo-freelancer voice.\nconst FIRST_PERSON = [\n  [/\\bwe are\\b/gi, 'I am'], [/\\bwe're\\b/gi, \"I'm\"], [/\\bwe've\\b/gi, \"I've\"], [/\\bwe'll\\b/gi, \"I'll\"], [/\\bwe'd\\b/gi, \"I'd\"],\n  [/\\bwe have\\b/gi, 'I have'], [/\\bwe\\b/gi, 'I'], [/\\bourselves\\b/gi, 'myself'], [/\\bours\\b/gi, 'mine'], [/\\bour\\b/gi, 'my'],\n  [/\\b(with|for|to|from|let|contact|reach|tell|show|give|join) us\\b/gi, '$1 me'],\n];\nconst firstPerson = (text) => {\n  let s = String(text || '');\n  for (const [re, to] of FIRST_PERSON) {\n    s = s.replace(re, (m, ...g) => {\n      const out = to.replace('$1', typeof g[0] === 'string' ? g[0] : '');\n      return m[0] === m[0].toUpperCase() ? out[0].toUpperCase() + out.slice(1) : out;\n    });\n  }\n  return s;\n};\n\nconst isoDate = (d) => new Date(d).toISOString().slice(0, 10);\nconst addDays = (d, n) => new Date(new Date(d).getTime() + n * 864e5);\nconst isTrue = (v) => String(v).trim().toLowerCase() === 'true';\nconst GMAIL = 'https://gmail.googleapis.com/gmail/v1/users/me';\n// --- end shared mail helpers ---\n\n// Blends the website/review score with the AI score and keeps only leads worth emailing.\nconst cfg = $('Config').first().json;\nconst minScore = Number(cfg.MIN_SCORE) || 60;\nconst leads = $('Build Prompts').all().map(i => i.json);\nconst now = new Date().toISOString();\n\n// Use the main model's answer, or the fallback model's answer where the main one failed.\nconst retried = $('Retry Failed').all().map(i => i.json);\nconst fallback = $input.all();\nconst answers = $('Gemini').all().map(i => i.json);\nretried.forEach((r, k) => {\n  if (!r.skip && fallback[k] && !fallback[k].json.error) answers[r.index] = fallback[k].json;\n});\nconst clamp = (n) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));\n\nreturn answers.map((answer, i) => {\n  const lead = leads[i];\n  const item = { json: answer };\n  const parts = item.json.candidates?.[0]?.content?.parts || [];\n  const text = (parts.find(p => p.text && !p.thought) || {}).text;\n\n  let ai;\n  try {\n    ai = JSON.parse(text);\n  } catch (e) {\n    const reason = item.json.error ? JSON.stringify(item.json.error).slice(0, 300) : 'unparseable model output';\n    return { json: { id: lead.id, status: 'ai_error', notes: reason, updated_at: now } };\n  }\n\n  const score = clamp(0.5 * clamp(lead.rule_score) + 0.5 * clamp(ai.llm_score));\n  const searchQuery = `\"${lead.business}\" ${lead.city} (owner OR \"practice manager\" OR founder) site:linkedin.com/in`;\n\n  return {\n    json: {\n      id: lead.id,\n      score,\n      angle: ai.angle,\n      score_reason: ai.score_reason,\n      first_line: firstPerson(ai.first_line),\n      email_subject: firstPerson(ai.email_subject),\n      email_body: firstPerson(ai.email_body),\n      linkedin_note: firstPerson(ai.linkedin_note),\n      linkedin_search_url: 'https://www.google.com/search?q=' + encodeURIComponent(searchQuery),\n      loom_script: firstPerson(ai.loom_script),\n      status: score >= minScore ? 'qualified' : 'low_score',\n      updated_at: now,\n    },\n  };\n});\n"
+      },
+      "id": "c83e88f8-05fd-404b-b595-e0c0469bd9ce",
+      "name": "Score & Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "359c8c50-7925-4240-aa53-1ce7666ce524",
+      "name": "Update Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1920,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Build Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Prompts": {
+      "main": [
+        [
+          {
+            "node": "Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini": {
+      "main": [
+        [
+          {
+            "node": "Retry Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retry Failed": {
+      "main": [
+        [
+          {
+            "node": "Gemini Fallback Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Fallback Model": {
+      "main": [
+        [
+          {
+            "node": "Score & Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score & Gate": {
+      "main": [
+        [
+          {
+            "node": "Update Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}

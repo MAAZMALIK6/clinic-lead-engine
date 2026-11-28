@@ -1,0 +1,603 @@
+{
+  "id": "LeadEngineWf0100",
+  "name": "Lead Engine 01 · Source clinics from OpenStreetMap",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f95a5da3-a512-445c-8048-8c27c00887b2",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7,13 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "e2854ff7-5949-4f23-96b8-f00efd7456fa",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "32e5391a-6775-4d75-8c8a-e1d80dbf3028",
+              "name": "SHEET_ID",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "6f16b4b8-dfcb-442d-a655-f53f163f3548",
+              "name": "ALERT_EMAIL",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "ae01a87c-58ee-457b-9a0a-72fb0d5ef1fc",
+              "name": "SENDER_NAME",
+              "value": "Your Name",
+              "type": "string"
+            },
+            {
+              "id": "346da6c5-42dd-4cca-9673-bb4991f66134",
+              "name": "SENDER_TITLE",
+              "value": "AI automation for clinics",
+              "type": "string"
+            },
+            {
+              "id": "cca92136-e228-4608-84dd-c1b258132dc6",
+              "name": "POSTAL_ADDRESS",
+              "value": "Your business postal address (required in cold email footers)",
+              "type": "string"
+            },
+            {
+              "id": "8fb1d4e5-221c-48ba-ba2b-225fe2cf57ae",
+              "name": "PORTFOLIO_URL",
+              "value": "https://your-portfolio.example",
+              "type": "string"
+            },
+            {
+              "id": "1a316376-3600-46a6-92ce-503d287ddf9f",
+              "name": "LINKEDIN_URL",
+              "value": "https://www.linkedin.com/in/your-profile",
+              "type": "string"
+            },
+            {
+              "id": "6b01be7a-c053-4c82-9148-0d270b84a941",
+              "name": "UPWORK_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "2a600fe2-2f2f-4984-9180-5fe327675aa8",
+              "name": "FIVERR_URL",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "635dfceb-f18a-4bf7-91c3-316a6cd81f86",
+              "name": "TIMEZONE",
+              "value": "Asia/Karachi",
+              "type": "string"
+            },
+            {
+              "id": "e155952c-a112-424b-b8c7-b0c72fb3d422",
+              "name": "GEMINI_MODEL",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "f5654520-84d8-48f2-b256-7812c9afc479",
+              "name": "GEMINI_FALLBACK_MODEL",
+              "value": "gemini-2.5-flash-lite",
+              "type": "string"
+            },
+            {
+              "id": "9270c675-c7c4-4c74-8155-77a3ecc85d30",
+              "name": "TARGETS_PER_RUN",
+              "value": 2,
+              "type": "number"
+            },
+            {
+              "id": "0870bb42-ada3-4e92-8a02-b9bb97b88b11",
+              "name": "ENRICH_BATCH",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "a8e97a00-2b41-4146-808b-b860477eebd2",
+              "name": "QUALIFY_BATCH",
+              "value": 35,
+              "type": "number"
+            },
+            {
+              "id": "4066cb06-ba03-44ca-bb69-599d9d173ae0",
+              "name": "MIN_SCORE",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "e90e8888-d8e0-4a4e-b73d-296cd7eca227",
+              "name": "DAILY_CAP",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "19c3ac1b-5389-467d-b8e7-f96b03e37be5",
+              "name": "AUTO_SEND",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "aa086ad4-8e9d-481f-b17e-b26cc9e9c2b5",
+              "name": "FOLLOWUP_DAYS",
+              "value": "3,4,7",
+              "type": "string"
+            },
+            {
+              "id": "6905aab1-4c81-49c2-8492-607456d2c3c9",
+              "name": "REDDIT_SUBREDDITS",
+              "value": "n8n+automation+smallbusiness+Entrepreneur+Dentistry+dentists+forhire+slavelabour+HireaDeveloper+AI_Agents+nocode",
+              "type": "string"
+            },
+            {
+              "id": "deed661b-9248-4801-8ca2-c44a39ebf1fe",
+              "name": "OSM_USER_AGENT",
+              "value": "clinic-lead-engine/1.0 (+https://your-portfolio.example)",
+              "type": "string"
+            },
+            {
+              "id": "f747934a-39ca-48e8-8443-d33f2a4f16e8",
+              "name": "REDDIT_USER_AGENT",
+              "value": "windows:clinic-lead-monitor:v1.0 (personal use)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8d01f265-dbd9-4167-a11a-233a90859668",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "30218bb3-9ab2-4573-b8a5-0a4c7bcefeb4",
+      "name": "Read Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Targets",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "9e817f6f-54f0-47fb-979d-ca39868f262f",
+      "name": "Read Targets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Takes the least-recently-searched active targets so every city gets a turn.\nconst cfg = $('Config').first().json;\nconst rows = $input.all()\n  .map(i => i.json)\n  .filter(r => r.query && String(r.active).trim().toLowerCase() !== 'no');\n\nrows.sort((a, b) => String(a.last_run || '').localeCompare(String(b.last_run || '')));\n\nreturn rows.slice(0, Number(cfg.TARGETS_PER_RUN) || 3).map(r => ({ json: r }));\n"
+      },
+      "id": "12bfccde-f535-4a56-aeef-2aaea968e571",
+      "name": "Pick Targets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://nominatim.openstreetmap.org/search?format=json&limit=1&featureType=settlement&accept-language=en&q={{ encodeURIComponent($json.city + ', ' + $json.country) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $('Config').first().json.OSM_USER_AGENT }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "c5d79448-75ab-4778-878e-f605156a10a3",
+      "name": "Find City (Nominatim)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        100
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns each geocoded city into an Overpass query for clinics inside its bounding box.\nconst targets = $('Pick Targets').all().map(i => i.json);\n\nconst SELECTORS = {\n  dental: (box) => `nwr[\"amenity\"=\"dentist\"]${box};nwr[\"healthcare\"=\"dentist\"]${box};`,\n  'med spa': (box) =>\n    `nwr[\"name\"~\"med ?spa|medspa|aesthetic|skin clinic|cosmetic|laser clinic|botox\",i]${box};` +\n    `nwr[\"healthcare:speciality\"~\"cosmetic|dermatology|aesthetic\",i]${box};` +\n    `nwr[\"shop\"=\"beauty\"][\"beauty\"~\"skin|aesthetic|cosmetic|laser|botox\",i]${box};`,\n};\n\nreturn $input.all().map((item, i) => {\n  const t = targets[i] || {};\n  let place;\n  try { place = JSON.parse(item.json.data)[0]; } catch (e) { /* geocode failed */ }\n  if (!place) return { json: { query: t.query, overpass_query: '', error: `could not find ${t.city}` } };\n  const [s, n, w, e] = place.boundingbox.map(Number);\n  const select = SELECTORS[t.niche] || SELECTORS.dental;\n  return {\n    json: {\n      query: t.query,\n      overpass_query: `[out:json][timeout:150];(${select(`(${s},${w},${n},${e})`)});out center tags 300;`,\n    },\n  };\n});\n"
+      },
+      "id": "ac461dc6-bbce-4321-856a-47f89b26844d",
+      "name": "Build Overpass Query",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://overpass-api.de/api/interpreter",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $('Config').first().json.OSM_USER_AGENT }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "data",
+              "value": "={{ $json.overpass_query }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 15000
+            }
+          },
+          "timeout": 180000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "834e0072-8e4d-4183-b879-4562b6a52ccb",
+      "name": "Search OpenStreetMap",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        100
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns OpenStreetMap results into new lead rows, skipping anything already in the sheet.\nconst targets = $('Pick Targets').all().map(i => i.json);\nconst existing = $('Read Leads').all().map(i => i.json).filter(r => r.id);\n\nconst domainOf = (url) => {\n  try { return new URL(url).hostname.replace(/^www\\./, '').toLowerCase(); } catch (e) { return ''; }\n};\nconst withScheme = (url) => (!url ? '' : /^https?:\\/\\//i.test(url) ? url : 'https://' + url.replace(/^\\/+/, ''));\n\n// Chains, directories and social pages make poor first clients.\nconst SKIP_DOMAINS = [\n  'aspendental.com', 'heartland.com', 'pacificdentalservices.com', 'mydentalcare.co.uk', 'bupa.co.uk',\n  'bupa.com.au', 'smiledirectclub.com', 'facebook.com', 'instagram.com', 'linktr.ee', 'google.com',\n  'business.site', 'yelp.com', 'zocdoc.com', 'healthgrades.com', 'nhs.uk', 'fresha.com', 'treatwell.co.uk',\n];\n\n// Med spa searches also catch nail/hair salons; keep only places that look like clinics.\nconst NOT_CLINIC = /nail|hair|barber|salon|lash|brow|wax|tann|massage|tattoo|beauty supply/i;\nconst CLINICISH = /aesthetic|med ?spa|medspa|laser|clinic|skin|derm|botox|inject|cosmetic surgery|plastic|md\b|medical/i;\n\n// A med spa search can also return dentists (e.g. \"cosmetic dentistry\"); label each place by what it is.\nconst DENTAL = /dent|orthodont|endodont|periodont|smile/i;\nconst nicheOf = (tags, fallback) =>\n  tags.amenity === 'dentist' || tags.healthcare === 'dentist' || DENTAL.test(tags.name) ? 'dental' : fallback || '';\n\nconst seenIds = new Set(existing.map(r => String(r.id)));\nconst seenDomains = new Set(existing.map(r => domainOf(r.website)).filter(Boolean));\nconst seenEmails = new Set(existing.map(r => String(r.email || '').toLowerCase()).filter(Boolean));\nconst now = new Date().toISOString();\nconst out = [];\n\n// Overpass answers come in as text (one item per target) and are parsed here.\nconst elementsOf = (item) => {\n  try { return JSON.parse(item.json.data).elements || []; } catch (e) { return []; }\n};\n\n$input.all().forEach((item, i) => {\n  const t = targets[i] || {};\n  for (const el of elementsOf(item)) {\n    const tags = el.tags || {};\n    if (!tags.name) continue;\n    if (t.niche === 'med spa' && NOT_CLINIC.test(tags.name) && !CLINICISH.test(tags.name)) continue;\n    const id = `osm_${el.type}_${el.id}`;\n    const website = withScheme(tags.website || tags['contact:website'] || tags.url || '');\n    const domain = domainOf(website);\n    const email = String(tags.email || tags['contact:email'] || '').split(/[;,\\s]/)[0].toLowerCase();\n    if (!domain && !email) continue;\n    if (domain && SKIP_DOMAINS.some(d => domain === d || domain.endsWith('.' + d))) continue;\n    if (seenIds.has(id) || (domain && seenDomains.has(domain)) || (email && seenEmails.has(email))) continue;\n    seenIds.add(id);\n    if (domain) seenDomains.add(domain);\n    if (email) seenEmails.add(email);\n\n    const address = [\n      [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' '),\n      tags['addr:city'], tags['addr:postcode'],\n    ].filter(Boolean).join(', ');\n\n    out.push({\n      json: {\n        id,\n        business: tags.name,\n        niche: nicheOf(tags, t.niche),\n        city: t.city || '',\n        country: t.country || '',\n        region: t.region || '',\n        address,\n        website,\n        phone: tags.phone || tags['contact:phone'] || '',\n        email,\n        maps_url: `https://www.openstreetmap.org/${el.type}/${el.id}`,\n        status: 'new',\n        created_at: now,\n        updated_at: now,\n      },\n    });\n  }\n});\n\nreturn out;\n"
+      },
+      "id": "eae3d5ce-1a36-491e-b60d-46d8c2b55348",
+      "name": "Normalize Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "5834adaa-90a8-42b0-997f-1c5d2160b79b",
+      "name": "Append Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Records when each target was searched so the next run moves on to other cities.\n// A failed search keeps its old last_run, so that city is retried first next time.\nconst now = new Date().toISOString();\nconst targets = $('Pick Targets').all().map(i => i.json);\n\nconst countOf = (item) => {\n  try {\n    const parsed = JSON.parse(item.json.data);\n    return Array.isArray(parsed.elements) ? parsed.elements.length : 'error';\n  } catch (e) {\n    return 'error: ' + JSON.stringify(item.json.error || 'no data').slice(0, 100);\n  }\n};\n\nreturn $input.all().map((item, i) => {\n  const results = countOf(item);\n  const failed = typeof results === 'string';\n  return { json: { query: targets[i].query, last_run: failed ? (targets[i].last_run || '') : now, last_results: results } };\n});\n"
+      },
+      "id": "c177e452-af29-4afd-aa8f-4a1c4e9e461a",
+      "name": "Target Stats",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Config').first().json.SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Targets",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "query"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "a80564e6-8edb-4148-8f82-432d8c36557a",
+      "name": "Update Targets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        220
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Read Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads": {
+      "main": [
+        [
+          {
+            "node": "Read Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Targets": {
+      "main": [
+        [
+          {
+            "node": "Pick Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Targets": {
+      "main": [
+        [
+          {
+            "node": "Find City (Nominatim)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find City (Nominatim)": {
+      "main": [
+        [
+          {
+            "node": "Build Overpass Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Overpass Query": {
+      "main": [
+        [
+          {
+            "node": "Search OpenStreetMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search OpenStreetMap": {
+      "main": [
+        [
+          {
+            "node": "Normalize Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Target Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Leads": {
+      "main": [
+        [
+          {
+            "node": "Append Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Target Stats": {
+      "main": [
+        [
+          {
+            "node": "Update Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Karachi"
+  }
+}
